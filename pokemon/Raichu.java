@@ -26,8 +26,45 @@ public class Raichu extends Pikachu {
                 System.out.println("Nedostatek electric");
             }
         } else {
-            //minimlane jeden nezije, nebo utocim sam na sebe
+            //minimalne jeden nezije, nebo utocim sam na sebe
             System.out.println("Nelze pouzit jiskru");
+        }
+    }
+
+    @Override
+    public void electric_punch(Pokemon enemy) {
+        //kontrola
+        if((getHp() > 0) && (enemy.getHp() > 0) && (!this.equals(enemy))) {
+            //oba dva zijeme a neutocim sam na sebe
+            System.out.println(this + " zasahl el. pesti: " + enemy);
+            //poskozeni
+            enemy.setHp(enemy.getHp() - getElectric());
+            //snizime electric
+            setElectric(getElectric() / 2);
+        } else {
+            //minimalne jeden nezije, nebo utocim sam na sebe
+            System.out.println("Nelze pouzit el. pest");
+        }
+    }
+
+    @Override
+    public void electric_insulation() {
+        //kontrola
+        if(getHp() > 0) {
+            //ziju a mohu izolovat
+            //kontrola electric
+            if(getElectric() >= 6) {
+                //mam electric
+                System.out.println(this + " izolovan");
+                setElectric(getElectric() - 6);
+                setDefense((int)(getDefense() * 1.5));
+            } else {
+                //nemam electric
+                System.out.println("Nedostatek electric");
+            }
+        } else {
+            //mrtvola neizoluje
+            System.out.println("Nelze pouzit izolaci");
         }
     }
 
