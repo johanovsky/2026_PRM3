@@ -1,11 +1,22 @@
 public class Raichu extends Pikachu {
     
+    //atributy
+    //var. a] staticka inicializace
+    private int ultimateCounter = 1;
+
     //konstruktor
     public Raichu(int electric, int hp, int attack, int defense) {
         //vyuzit konstruktor predka
         super(electric, hp, attack, defense);
+        //var . b] nastavime pocitadlo ultimatek v konstruktoru
+        //ultimateCounter = 1;
         //opravny vypis
         System.out.println("Teda vlastne tebe Raichu");
+    }
+
+    //getter na ultimateCounter
+    public int getUltimateCounter() {
+        return  ultimateCounter;
     }
 
     //Prepsani metod od predka
@@ -65,6 +76,43 @@ public class Raichu extends Pikachu {
         } else {
             //mrtvola neizoluje
             System.out.println("Nelze pouzit izolaci");
+        }
+    }
+
+    public void thunder_shield() {
+        //kontrola
+        if(getHp() > 0) {
+            //kontrola many
+            if(getElectric() >= 5) {
+                //ziju a mam manu
+                System.out.println(this + " pouzil hromovy stit");
+                setDefense(getDefense() + 3);
+                setElectric(getElectric() - 5);
+            } else {
+                System.out.println("Nedostatek electric");
+            }
+        } else {
+            System.out.println("Nelze pouzit hromovy stit");
+        }
+    }
+
+    public void thunder_storm(Pokemon enemy) {
+        //kontrola
+        if((getHp() > 0) && (enemy.getHp() > 0) && (!this.equals(enemy))) {
+            if((getElectric() >= 25) && (getUltimateCounter() > 0)) {
+                //lze pouzit
+                System.out.println(this + " zasahl hrom. bouri: " + enemy);
+                //snizim electric
+                setElectric(getElectric() - 25);
+                //snizime pocitadlo ult
+                ultimateCounter--;
+                //nastavime hp
+                enemy.setHp(1);
+            } else {
+                System.out.println("Nedostatek electric, nebo jiz pouzito");
+            }
+        } else {
+            System.out.println("Nelze pouzit hromovou bouri");
         }
     }
 
