@@ -116,4 +116,82 @@ public class Raichu extends Pikachu {
         }
     }
 
+/*
+    public void boost(Pikachu friend) {
+        //var A] - instanceof
+        if(friend instanceof Raichu) {
+            System.out.println("Nelze boostit Raichu");
+        } else {
+            //kontrola jestli zijeme
+            if((getHp() > 0) && (friend.getHp() > 0)) {
+                //oba zijeme
+                if(getElectric() >= 10)  {
+                    //mam manu
+                    System.out.println(this + " naboostil : " + friend);
+                    setElectric(getElectric() - 10);
+                    friend.setAttack(friend.getAttack() + 2);
+                    friend.setDefense(friend.getDefense() + 2);
+                } else {
+                    //nemam manu
+                    System.out.println("Nedostatek electric");
+                }
+            } else {
+                //alespoj jeden je mrtvy
+                System.out.println("Nelze pouzit boost");
+            }
+        }
+    }
+*/
+/*
+    public void boost(Pikachu friend) {
+        //var b] - getSimpleName
+        if(friend.getClass().getSimpleName().equals("Pikachu")) {
+            //pokud to spadlo sem, tak opravdu je pikachu
+            //kontrola jestli zijeme
+            if((getHp() > 0) && (friend.getHp() > 0)) {
+                //oba zijeme
+                if(getElectric() >= 10)  {
+                    //mam manu
+                    System.out.println(this + " naboostil : " + friend);
+                    setElectric(getElectric() - 10);
+                    friend.setAttack(friend.getAttack() + 2);
+                    friend.setDefense(friend.getDefense() + 2);
+                } else {
+                    //nemam manu
+                    System.out.println("Nedostatek electric");
+                }
+            } else {
+                //alespoj jeden je mrtvy
+                System.out.println("Nelze pouzit boost");
+            }
+        } else {
+            System.out.println("Nelze boostit Raichu");
+        }
+    }
+*/
+    public void boost(Pikachu friend) {
+        //var c] - getClass
+        if(friend.getClass().equals(Pikachu.class)) {
+            //pokud to spadlo sem, tak opravdu je pikachu
+            //kontrola jestli zijeme
+            if((getHp() > 0) && (friend.getHp() > 0)) {
+                //oba zijeme
+                if(getElectric() >= 10)  {
+                    //mam manu
+                    System.out.println(this + " naboostil : " + friend);
+                    setElectric(getElectric() - 10);
+                    friend.setAttack(friend.getAttack() + 2);
+                    friend.setDefense(friend.getDefense() + 2);
+                } else {
+                    //nemam manu
+                    System.out.println("Nedostatek electric");
+                }
+            } else {
+                //alespoj jeden je mrtvy
+                System.out.println("Nelze pouzit boost");
+            }
+        } else {
+            System.out.println("Nelze boostit Raichu");
+        }
+    }
 }

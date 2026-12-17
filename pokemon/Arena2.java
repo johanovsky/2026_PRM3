@@ -22,5 +22,25 @@ public class Arena2 {
         //test hromoveho stitu
         r1.thunder_shield();
         System.out.println(r1);
+
+        //test hromove boure
+        p1.setHp(10);
+        r1.setElectric(25);
+        r1.thunder_storm(p1);
+        System.out.println(r1);
+        System.out.println(p1);
+        r1.thunder_storm(p1);
+
+        //test boost
+        Pikachu p2 = new Pikachu(10, 10, 10, 10);
+        System.out.println(r1);
+        r1.setElectric(20);
+        System.out.println(p2);
+        r1.boost(p2);
+        System.out.println("Po boost");
+        System.out.println(r1);
+        System.out.println(p2);
+        r1.boost(r1);
+        System.out.println(r1);
     }
 }
